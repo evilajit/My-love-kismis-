@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            text-align: center;
+            overflow: hidden; /* Screen hilne se rokega */
+        }
+
+        /* Intro Screen (Music ke liye) */
+        #intro {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        
+        #intro button {
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            background: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        /* Main Card */
+        .card {
+            display: none;
+            width: 90%;
+            max-width: 350px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative; /* Zaroori hai */
+        }
+
+        img { width: 100%; border-radius: 10px; margin-bottom: 20px; }
+
+        h1 { font-size: 2rem; margin: 0 0 10px 0; color: #ff7eb3; }
+        
+        /* Buttons Container */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 100px; /* Space taaki buttons takrayein nahi */
+            position: relative;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        #yesBtn {
+            background: #2ed573;
+            color: white;
+            z-index: 10; /* Hamesha upar rahega */
+        }
+
+        #noBtn {
+            background: #ff4757;
+            color: white;
+            position: absolute; /* Ye bhaagne ke liye zaroori hai */
+            right: 20px; /* Start position */
+        }
+
+        /* Success Screen */
+        #success { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="intro">
+        <button onclick="startApp()">Tap to Open 💌</button>
+    </div>
+
+    <div class="card" id="mainCard">
+        <h1>Will you be my Valentine?</h1>
+        <img src="https://media.giphy.com/media/LMuWParOSGMa4/giphy.gif" alt="Cute">
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="acceptLove()">YES 🥰</button>
+            <button id="noBtn" onclick="moveNo()" ontouchstart="moveNo()">NO 😤</button>
+        </div>
+    </div>
+
+    <div class="card" id="success">
+        <h1>I Love You! ❤️</h1>
+        <img src="https://media.giphy.com/media/QGc8RgRvMonFm/giphy.gif" alt="Kiss">
+    </div>
+
+    <div id="player" style="display:none;"></div>
+
+    <script>
+        // YouTube Setup
+        var player;
+        var tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '0', width: '0',
+                videoId: 'hLQIx-F4GqA', // Tum Hi Ho
+            });
+        }
+
+        function startApp() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('mainCard').style.display = 'block';
+            if(player) player.playVideo();
+        }
+
+        // Logic: Move No & Grow Yes
+        let yesScale = 1;
+        function moveNo() {
+            // 1. Move No Button
+            const btn = document.getElementById('noBtn');
+            // Screen ke size ke hisaab se random jagah dhundo
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 200);
+            
+            btn.style.position = "fixed"; // Screen par kahin bhi jane ke liye
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+
+            // 2. Grow Yes Button
+            yesScale += 0.2; // Size badhao
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function acceptLove() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.background = "#ff9a9e";
+        }
+    </script>
+
+</body>
+</html>
